@@ -1,0 +1,61 @@
+:root{
+  /* === COLORES TEMA CLARO === */
+  --color-fondo: #f4f6f8;
+  --color-superficie: #ffffff;
+  --color-texto: #1a1a1a;
+  --color-texto-suave: #555555;
+  --color-borde: #e0e0e0;
+
+  /* Colores de marca */
+  --color-primario: #4a90e2;
+  --color-primario-hover: #357abd;
+  --color-secundario: #50c878;
+
+  /* Colores de prioridad */
+  --color-prioridad-alta: #e74c3c;
+  --color-prioridad-media: #f39c12;
+  --color-prioridad-baja: #27ae60;
+
+  /* === ESPACIADOS === */
+  --espacio-xs: 0.25rem; /* 4px */
+  --espacio-sm: 0.5rem;  /* 8px */
+  --espacio-md: 1rem;    /* 16px */
+  --espacio-lg: 1.5rem;  /* 24px */
+  --espacio-xl: 2rem;    /* 32px */
+  --espacio-xxl: 3rem;   /* 48px */
+
+  /* === TIPOGRAFÍA === */
+  --fuente-base: 'Segoe UI', Tahoma, sans-serif;
+  --tamaño-xs: 0.75rem;
+  --tamaño-sm: 0.875rem;
+  --tamaño-md: 1rem;
+  --tamaño-lg: 1.25rem;
+  --tamaño-xl: 1.5rem;
+  --tamaño-xxl: 2rem;
+
+  /* === BORDES === */
+  --radio-sm: 4px;
+  --radio-md: 8px;
+  --radio-lg: 16px;
+  --radio-circular: 50%;
+
+  /* === SOMBRAS === */
+  --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --sombra-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --sombra-sm: 0 10px 20px rgba(0, 0, 0, 0.15);
+
+  /* === TRANSICIONES === */
+  --transicion-rapida: 0.2s ease;
+  --transicion-media: 0.4s ease;
+  --transicion-lenta: 0.6s ease;
+
+  /* === TEMA OSCURO === */
+  /* Cuando el body tenga la clase "tema-oscuro", redefinimos las variables */
+  body.tema-oscuro{
+    --color-fondo: #1a1a1a;
+    --color-superficie: #2a2a2a;
+    --color-texto: #f4f4f4;
+    --color-texto-suave: #aaaaaa;
+    --color-borde: #444444;
+  }
+}

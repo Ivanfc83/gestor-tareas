@@ -1,0 +1,193 @@
+/* === ESTILOS BASE (mobile-first) === */
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+  transition: background-color var(--transition-media), color var(--transition-media);
+}
+
+
+/* === HEADER === */
+.app-header {
+  background-color: var(--color-superficie);
+  padding: var(--espacio-md);
+  box-shadow: var(--sombra-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+  align-items: center;
+  text-align: center;
+}
+
+.app-titulo {
+  font-size: var(--tamaño-xl);
+  color: var(--color-primario);
+}
+
+.app-saludo {
+  font-size: var(--tamaño-md);
+  color: var(--color-texto-suave);
+}
+
+.boton-tema {
+  font-size: var(--tamaño-lg);
+  padding: var(--espacio-sm);
+  border-radius: var(--radio-circular);
+  background-color: var(--color-fondo);
+  transition: transform var(--transition-rapida);
+}
+
+.boton-tema:hover {
+  transform: rotate(20deg);
+}
+
+/* === MAIN === */
+.app-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espacio-md);
+  display: grid;
+  gap: var(--espacio-lg);
+}
+
+/* === SECCIONES (estilo común) === */
+.widget-clima,
+.widget-frase,
+.seccion-formulario,
+.seccion-filtros,
+.seccion-tareas {
+  background-color: var(--color-superficie);
+  padding: var(--espacio-lg);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-sm);
+}
+
+/* === FORMULARIO === */
+.formulario-tarea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+  margin-top: var(--espacio-md);
+}
+
+.formulario-tarea input,
+.formulario-tarea select {
+  padding: var(--espacio-sm) var(--espacio-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  transition: border-color var(--transition-rapida);
+}
+
+.formulario-tarea input:focus,
+.formulario-tarea select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.boton-agregar {
+  background-color: var(--color-primario);
+  color: white;
+  padding: var(--espacio-md);
+  border-radius: var(--radio-sm);
+  font-weight: bold;
+  transition: background-color var(--transition-rapida);
+}
+
+.boton-agregar:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* === FILTROS === */
+.seccion-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+}
+
+.seccion-filtros select {
+  padding: var(--espacio-sm) var(--espacio-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+
+/* === LISTA DE TAREAS === */
+.lista-tareas {
+  display: grid;
+  gap: var(--espacio-md);
+  margin-top: var(--espacio-md);
+}
+
+
+/* === FOOTER === */
+.app-footer {
+  text-align: center;
+  padding: var(--espacio-lg);
+  color: var(--color-texto-suave);
+  font-size: var(--tamaño-sm);
+}
+
+
+/* ============================================ */
+/* === RESPONSIVE: TABLET (≥ 768px) === */
+/* ============================================ */
+@media (min-width: 768px) {
+  .app-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--espacio-md) var(--espacio-xl);
+  }
+
+  .app-titulo{
+    font-size: var(--tamaño-xxl);
+  }
+
+  /* En tablet, el formulario puede ir en 2 columnas */
+  .formulario-tarea {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .boton-agregar {
+    grid-column: 1 / -1; /* el botón ocupa las 2 columnas */
+  }
+
+  /* Filtros en fila */
+  .seccion-filtros {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .seccion-filtros select {
+    flex: 1;
+    min-width: 180px;
+  }
+}
+
+/* ============================================ */
+/* === RESPONSIVE: DESKTOP (≥ 1024px) === */
+/* ============================================ */
+@media (min-width: 1024px){
+  .app-main {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "clima frase"
+      "formulario filtros"
+      "tareas tareas";
+  }
+
+  .widget-clima { grid-area: clima; }
+  .widget-frase { grid-area: frase; }
+  .seccion-formulario { grid-area: formulario; }
+  .seccion-filtros { grid-area: filtros; }
+  .seccion-tareas { grid-area: tareas; }
+
+  /* Lista de tareas en 2 columnas en desktop */
+  .lista-tareas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
